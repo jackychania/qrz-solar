@@ -43,7 +43,7 @@ def main():
         raw = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
     sd = ET.fromstring(raw).find("solardata")
 
-    AMB=(255,179,0); TXT=(223,232,241); DIM=(130,160,190); BG=(11,22,34); CARD=(18,41,63); LINE=(35,65,95)
+    AMB=(255,179,0); TXT=(242,232,213); DIM=(201,180,140); BG=(28,23,17); CARD=(50,41,27); LINE=(104,84,46)
     COL={"Good":(46,204,113),"Fair":(255,179,0),"Poor":(231,76,60)}
     W,H=640,330
     im=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(im)
@@ -60,7 +60,7 @@ def main():
         if unit: d.text((x+12+d.textlength(val,font=fnt(22,True)),y+29),unit,font=fnt(10),fill=DIM)
         if bar is not None:
             frac,cols=bar; bx,by,bw=x+10,y+h-12,w-20
-            d.rounded_rectangle([bx,by,bx+bw,by+5],radius=2,fill=(8,16,26))
+            d.rounded_rectangle([bx,by,bx+bw,by+5],radius=2,fill=(20,16,10))
             d.rounded_rectangle([bx,by,bx+max(4,int(bw*frac)),by+5],radius=2,fill=cols)
     def kcol(k):
         try: k=float(k)
@@ -115,7 +115,7 @@ def main():
     s="EA7JCL · Granada"; d.text((W-12-d.textlength(s,font=fnt(11,True)),H-22),s,font=fnt(11,True),fill=AMB)
     if reserva:
         ov=Image.new("RGBA",(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
-        od.rectangle([0,27,W,H-28],fill=(11,22,34,248))
+        od.rectangle([0,27,W,H-28],fill=(28,23,17,248))
         im=Image.alpha_composite(im.convert("RGBA"),ov).convert("RGB"); d=ImageDraw.Draw(im)
         for txt,y,sz,col in [("☀  PROPAGACIÓN",120,22,AMB),("Datos no disponibles ahora mismo",158,14,TXT),("Data temporarily unavailable · www.hamqsl.com",182,12,DIM)]:
             fo=fnt(sz,True); d.text(((W-d.textlength(txt,font=fo))/2,y),txt,font=fo,fill=col)
