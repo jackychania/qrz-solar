@@ -4,6 +4,7 @@ Genera cada hora una imagen con los datos de propagación de HamQSL (N0NBH),
 con el diseño de la página QRZ de EA7JCL, y la publica con GitHub Pages:
 
 - Imagen en vivo: `https://jackychania.github.io/qrz-solar/solar_ea7jcl.png`
+- Waterfall animado: `https://jackychania.github.io/qrz-solar/waterfall_EA7JCL.gif`
 - Imagen de reserva («sin datos»), para subir a la galería de QRZ: `solar_reserva.png`
 
 Cómo funciona:
