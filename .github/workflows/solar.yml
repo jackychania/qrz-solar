@@ -1,0 +1,51 @@
+name: Panel de propagación
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # cada hora, al minuto 23
+  workflow_dispatch:        # también a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Pillow y fuentes
+        run: |
+          pip install --quiet pillow
+          sudo apt-get install -y -qq fonts-dejavu-core >/dev/null
+      - name: Generar la imagen
+        run: |
+          mkdir -p sitio
+          python3 solar_ea7jcl.py sitio/solar_ea7jcl.png
+          python3 solar_ea7jcl.py sitio/solar_reserva.png --reserva
+          echo '<!DOCTYPE html><meta charset="utf-8"><title>EA7JCL propagación</title><body style="background:#0b1622;text-align:center"><img src="solar_ea7jcl.png" alt="Propagación EA7JCL">' > sitio/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Mantener viva la tarea (GitHub la para tras 60 días sin actividad)
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d%H)" = "0100" ]; then
+            date -u +"%Y-%m-%d %H:%M UTC" > ultima_ejecucion_mensual.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ultima_ejecucion_mensual.txt
+            git commit -m "Mantenimiento mensual: mantiene activa la tarea programada"
+            git push
+          fi
