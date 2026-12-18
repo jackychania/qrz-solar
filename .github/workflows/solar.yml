@@ -31,7 +31,7 @@ jobs:
           mkdir -p sitio
           python3 solar_ea7jcl.py sitio/solar_ea7jcl.png
           python3 solar_ea7jcl.py sitio/solar_reserva.png --reserva
-          cp waterfall_EA7JCL.gif nomadas_banner.gif sitio/
+          cp waterfall_EA7JCL.gif nomadas_banner.gif logo_lavega.png sitio/
           echo '<!DOCTYPE html><meta charset="utf-8"><title>EA7JCL propagación</title><body style="background:#0b1622;text-align:center"><img src="solar_ea7jcl.png" alt="Propagación EA7JCL">' > sitio/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
